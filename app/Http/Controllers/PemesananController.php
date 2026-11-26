@@ -16,6 +16,7 @@ use App\Models\User;
 use App\Models\Pembayaran;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Carbon\Carbon;
 use App\Traits\ApiResponseTrait;
 use App\Mail\PesananDibatalkan;
@@ -466,7 +467,7 @@ class PemesananController extends Controller
                     [
                         'name' => $request->nama_pemesan,
                         'no_hp' => $request->no_hp,
-                        'password' => Hash::make('tamu123'),
+                        'password' => Hash::make(Str::random(32)),
                         'role_id' => 2,
                         'email_verified_at' => now(),
                     ]
